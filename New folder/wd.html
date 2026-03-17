@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<title>มีอะไรจะบอก 💖</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Mali:wght@400;700&display=swap" rel="stylesheet">
+
+<style>
+body{
+    margin:0;
+    padding:0;
+    font-family:'Mali', cursive;
+    text-align:center;
+    height:100vh;
+    overflow:hidden;
+    background: linear-gradient(135deg,#e0c3fc,#8ec5fc,#fbc2eb);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+.container{
+    background: rgba(255,255,255,0.22);
+    backdrop-filter: blur(14px);
+    border-radius:25px;
+    padding:35px;
+    width:520px;
+    box-shadow:0 10px 35px rgba(0,0,0,0.2);
+}
+
+h1{
+    color:#ff8fab;
+    font-size:34px;
+}
+
+.images{
+    display:flex;
+    justify-content:center;
+    gap:15px;
+}
+
+img{
+    width:180px;
+    height:180px;
+    object-fit:cover;
+    border-radius:20px;
+    border:3px solid white;
+    opacity:0;
+    transform: scale(0.8);
+    transition:1s;
+}
+
+.show{
+    opacity:1;
+    transform: scale(1);
+}
+
+button{
+    margin-top:25px;
+    padding:14px 35px;
+    border:none;
+    border-radius:15px;
+    font-size:22px;
+    font-family:'Mali', cursive;
+    background:#f8a5c2;
+    color:white;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+button:hover{
+    transform: scale(1.08);
+}
+
+#text{
+    margin-top:25px;
+    font-size:30px;
+    color:#ff8fab;
+    font-weight:bold;
+    min-height:60px;
+}
+
+.heart{
+    position:absolute;
+    color:#ff69b4;
+    animation: float 4s linear infinite;
+}
+
+@keyframes float{
+    from{
+        transform: translateY(100vh);
+        opacity:1;
+    }
+    to{
+        transform: translateY(-10vh);
+        opacity:0;
+    }
+}
+
+.popup{
+    display:none;
+    position:fixed;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%);
+    background:#fff0f6;
+    padding:35px;
+    border-radius:25px;
+    box-shadow:0 12px 35px rgba(0,0,0,0.2);
+    text-align:center;
+    z-index:999;
+    width:430px;
+}
+
+.popup h2{
+    color:#ff8fab;
+    font-size:32px;
+}
+
+.close-btn{
+    position:absolute;
+    top:12px;
+    right:18px;
+    font-size:24px;
+    color:#ff8fab;
+    cursor:pointer;
+}
+
+#noBtn{
+    position:relative;
+}
+
+.fade-out{
+    animation: fadeOut 2s forwards;
+}
+
+@keyframes fadeOut{
+    from{
+        opacity:1;
+    }
+    to{
+        opacity:0;
+    }
+}
+
+#finalPopup{
+    display:none;
+    position:fixed;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%);
+    background:white;
+    padding:40px;
+    border-radius:25px;
+    box-shadow:0 10px 30px rgba(0,0,0,0.2);
+    font-size:34px;
+    color:#ff8fab;
+    font-weight:bold;
+    z-index:3000;
+    animation: fadeIn 2s ease;
+}
+
+@keyframes fadeIn{
+    from{
+        opacity:0;
+        transform:translate(-50%,-40%);
+    }
+    to{
+        opacity:1;
+        transform:translate(-50%,-50%);
+    }
+}
+</style>
+</head>
+
+<body>
+
+<audio id="bgmusic" loop>
+    <source src="song.mp3" type="audio/mpeg">
+</audio>
+
+<div class="container">
+    <h1>มีอะไรจะบอกพี่พลอย 😊</h1>
+
+    <div class="images">
+        <img id="pic1" src="123.png">
+        <img id="pic2" src="image.png">
+    </div>
+
+    <button onclick="showMessage()">กดดู</button>
+
+    <div id="text"></div>
+</div>
+
+<div class="popup" id="popup">
+    <div class="close-btn" onclick="closePopup()">✕</div>
+
+    <h2>พี่พลอยคิดเหมือนกันไหม 💌</h2>
+
+    <button onclick="loveAnswer()">คิดถึง 💖</button>
+    <button id="noBtn" onmouseover="moveButton()">ไม่ 😊</button>
+
+    <div id="answerText"></div>
+</div>
+
+<div id="finalPopup">
+    จุ๊บม๊วฟ ไปนอนละ ไออ้วน
+    ฟังเพลงไปนะ😘
+</div>
+
+<script>
+let messages = [
+    "พี่พลอยคับมีอะไรจะบอก...",
+    "วันนี้พี่พลอยทิ้งโชกุนไปนะคับ...",
+    "แต่โชกุนไม่โกรธหรอก...",
+    "เพราะจริงๆแล้ว...",
+    "โชกุนชอบพี่พลอยมากๆๆเลยนะ ❤️"
+];
+
+let i = 0;
+let musicStarted = false;
+
+function showMessage(){
+
+    if(!musicStarted){
+        document.getElementById("bgmusic").play();
+        musicStarted = true;
+    }
+
+    if(i < messages.length){
+        document.getElementById("text").innerHTML = messages[i];
+
+        if(i == 1){
+            document.getElementById("pic1").classList.add("show");
+        }
+
+        if(i == 3){
+            document.getElementById("pic2").classList.add("show");
+        }
+
+        if(i == 4){
+            setTimeout(()=>{
+                document.getElementById("popup").style.display="block";
+            },1000);
+        }
+
+        i++;
+    }
+}
+
+function loveAnswer(){
+
+    document.getElementById("answerText").innerHTML = "คิดถึงเหมือนกันนะคับ 💖";
+
+    for(let j=0;j<25;j++){
+        createHeart();
+    }
+
+    setTimeout(()=>{
+        document.querySelector(".container").classList.add("fade-out");
+        document.getElementById("popup").classList.add("fade-out");
+    },800);
+
+    setTimeout(()=>{
+        document.querySelector(".container").style.display="none";
+        document.getElementById("popup").style.display="none";
+        document.getElementById("finalPopup").style.display="block";
+    },2500);
+
+}
+
+function moveButton(){
+    let btn = document.getElementById("noBtn");
+    btn.style.position = "absolute";
+    btn.style.left = Math.random()*250 + "px";
+    btn.style.top = Math.random()*180 + "px";
+}
+
+function closePopup(){
+    document.getElementById("popup").style.display="none";
+}
+
+function createHeart(){
+    let heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = "💖";
+    heart.style.left = Math.random()*window.innerWidth + "px";
+    heart.style.fontSize = (15 + Math.random()*20) + "px";
+
+    document.body.appendChild(heart);
+
+    setTimeout(()=>{
+        heart.remove();
+    },4000);
+}
+
+setInterval(createHeart,300);
+</script>
+
+</body>
+</html>
